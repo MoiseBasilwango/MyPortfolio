@@ -471,6 +471,26 @@
     }
 
     /* Contact */
+    .about-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .about-actions .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.3s ease,
+                  background 0.3s ease;
+    }
+
+    .about-actions .button:hover {
+      transform: translateY(-3px);
+    }
 
     .contact-card {
       background: var(--surface);
@@ -592,6 +612,11 @@
 
       .menu-toggle {
         display: block;
+        cursor: pointer;
+      }
+
+      .nav-links.active {
+        display: flex;
       }
 
       .nav-links {
