@@ -1,8 +1,14 @@
+// =========================================================
+// PORTFOLIO JAVASCRIPT
+// Handles email functionality and mobile navigation.
+// =========================================================
 
-// Contact Section
 document.addEventListener("DOMContentLoaded", () => {
-  const copyEmailButton = document.getElementById("copyEmail");
+  // =======================================================
+  // CONTACT SECTION - COPY EMAIL
+  // =======================================================
 
+  const copyEmailButton = document.getElementById("copyEmail");
   const email = "moisebasilwango13@gmail.com";
 
   if (copyEmailButton) {
@@ -10,103 +16,159 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(email);
 
-        // Update button text
         copyEmailButton.textContent = "Copied! ✓";
-
         copyEmailButton.classList.add("copied");
 
-        // Restore original button text
+        // Restore the original button text after 2 seconds.
         setTimeout(() => {
-          copyEmailButton.textContent = "Copy email";
+          copyEmailButton.textContent = "Copy Email";
           copyEmailButton.classList.remove("copied");
         }, 2000);
-
       } catch (error) {
-        console.error("Failed to copy email:", error);
-        copyEmailButton.textContent = "Copy failed";
+        console.error("Unable to copy email:", error);
+        alert("Unable to copy email. Please copy it manually.");
       }
     });
   }
-});
 
+  // =======================================================
+  // CONTACT SECTION - SEND EMAIL MODAL
+  // =======================================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sendEmail = document.getElementById("sendEmail");
+  const sendEmailButton = document.getElementById("sendEmail");
+  const emailModal = document.getElementById("emailModal");
+  const closeEmailModal = document.getElementById("closeEmailModal");
 
-  sendEmail.addEventListener("click", (event) => {
-    event.preventDefault();
+  const gmailOption = document.getElementById("gmailOption");
+  const defaultEmailOption = document.getElementById("defaultEmailOption");
 
-    const email = "moisebasilwango13@gmail.com";
-    const subject = encodeURIComponent("Let's Work Together");
+  // Open the email selection modal.
+  if (sendEmailButton && emailModal) {
+    sendEmailButton.addEventListener("click", () => {
+      emailModal.classList.add("active");
+      emailModal.setAttribute("aria-hidden", "false");
+    });
+  }
 
-    const useGmail = confirm(
-      "Choose your email option:\n\n" +
-      "OK = Gmail Web\n" +
-      "Cancel = Default Email Application"
-    );
+  // Close the email selection modal.
+  const closeModal = () => {
+    if (!emailModal) return;
 
-    if (useGmail) {
-      window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`,
-        "_blank",
-        "noopener,noreferrer"
+    emailModal.classList.remove("active");
+    emailModal.setAttribute("aria-hidden", "true");
+
+    // Return keyboard focus to the Send Email button.
+    if (sendEmailButton) {
+      sendEmailButton.focus();
+    }
+  };
+
+  if (closeEmailModal) {
+    closeEmailModal.addEventListener("click", closeModal);
+  }
+
+  // Close modal when clicking outside its content.
+  if (emailModal) {
+    emailModal.addEventListener("click", (event) => {
+      if (event.target === emailModal) {
+        closeModal();
+      }
+    });
+  }
+
+  // Gmail web option.
+  if (gmailOption) {
+    gmailOption.addEventListener("click", () => {
+      const subject = encodeURIComponent("Portfolio Inquiry");
+
+      const body = encodeURIComponent(
+        "Hello Moïse,\n\nI came across your portfolio and would like to get in touch.\n\n"
       );
-    } else {
+
+      const gmailURL =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
+
+      window.open(gmailURL, "_blank", "noopener,noreferrer");
+
+      closeModal();
+    });
+  }
+
+  // Default email application option.
+  if (defaultEmailOption) {
+    defaultEmailOption.addEventListener("click", () => {
+      const subject = encodeURIComponent("Portfolio Inquiry");
+
+      const body = encodeURIComponent(
+        "Hello Moïse,\n\nI came across your portfolio and would like to get in touch.\n\n"
+      );
+
       window.location.href =
-        `mailto:${email}?subject=${subject}`;
+        `mailto:${email}?subject=${subject}&body=${body}`;
+
+      closeModal();
+    });
+  }
+
+  // =======================================================
+  // NAVIGATION - MOBILE MENU
+  // =======================================================
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  // Open and close the mobile navigation menu.
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      // Update the menu icon.
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close the menu after selecting a navigation link.
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Close the menu when clicking outside it.
+    document.addEventListener("click", (event) => {
+      const clickedInsideMenu = navLinks.contains(event.target);
+      const clickedToggle = menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu && !clickedToggle) {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }
+    });
+  }
+
+  // =======================================================
+  // KEYBOARD ACCESSIBILITY
+  // =======================================================
+
+  document.addEventListener("keydown", (event) => {
+    // Close the email modal with Escape.
+    if (event.key === "Escape" && emailModal?.classList.contains("active")) {
+      closeModal();
+    }
+
+    // Close the mobile menu with Escape.
+    if (event.key === "Escape" && navLinks?.classList.contains("active")) {
+      navLinks.classList.remove("active");
+
+      if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+        menuToggle.focus();
+      }
     }
   });
 });
-
-
-// ========================================
-// Mobile Navigation / Hamburger Menu
-// ========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-// Toggle mobile navigation
-menuToggle.addEventListener("click", () => {
-  const isExpanded =
-    menuToggle.getAttribute("aria-expanded") === "true";
-
-  menuToggle.setAttribute("aria-expanded", !isExpanded);
-  navLinks.classList.toggle("active");
-
-  // Change hamburger icon
-  menuToggle.textContent = isExpanded ? "☰" : "✕";
-});
-
-// Close menu when a navigation link is clicked
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
-
-// Close menu when clicking outside
-document.addEventListener("click", (event) => {
-  const clickedInsideMenu =
-    navLinks.contains(event.target) ||
-    menuToggle.contains(event.target);
-
-  if (!clickedInsideMenu) {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  }
-});
-
-// Close menu when pressing Escape
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-    menuToggle.focus();
-  }
-});
-

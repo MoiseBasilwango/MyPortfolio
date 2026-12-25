@@ -1,13 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Moïse Basilwango — Software Developer and Product Builder based in Cape Town, South Africa.">
+  <meta
+    name="description"
+    content="Moïse Basilwango — Software Developer and Product Builder based in Cape Town, South Africa."
+  >
   <meta name="theme-color" content="#f5f5f7">
-  <title>Moïse Basilwango — Developer & Product Builder</title>
+
+  <title>Moïse Basilwango — Developer &amp; Product Builder</title>
+
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Font Awesome icons used by the email selection modal -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <!-- Website favicon -->
   <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 
@@ -18,8 +31,13 @@
     <nav aria-label="Main navigation">
       <a href="#home" class="logo">Moïse Basilwango.</a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
         ☰
       </button>
 
@@ -117,8 +135,11 @@
             <div class="detail">
               <span>GitHub</span>
               <strong>
-                <a href="https://github.com/MoiseBasilwango"
-                   target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://github.com/MoiseBasilwango"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   @MoiseBasilwango
                 </a>
               </strong>
@@ -151,7 +172,7 @@
           </article>
 
           <article class="skill-card">
-            <h3>Frameworks & Libraries</h3>
+            <h3>Frameworks &amp; Libraries</h3>
             <p>
               React<br>
               Node.js<br>
@@ -168,7 +189,7 @@
           </article>
 
           <article class="skill-card">
-            <h3>Tools & Platforms</h3>
+            <h3>Tools &amp; Platforms</h3>
             <p>
               Git<br>
               GitHub<br>
@@ -214,7 +235,9 @@
                 <span class="tag">JavaScript</span>
               </div>
 
-              <span class="project-link">Product concept · In development</span>
+              <span class="project-link">
+                Product concept · In development
+              </span>
             </div>
           </article>
 
@@ -241,7 +264,9 @@
                 <span class="tag">PostgreSQL</span>
               </div>
 
-              <span class="project-link">Product concept · In development</span>
+              <span class="project-link">
+                Product concept · In development
+              </span>
             </div>
           </article>
 
@@ -260,8 +285,11 @@
               <p>Explore my public repositories and development work.</p>
             </div>
 
-            <a href="https://github.com/MoiseBasilwango"
-               target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://github.com/MoiseBasilwango"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View GitHub profile ↗
             </a>
           </div>
@@ -289,26 +317,49 @@
           </p>
 
           <div class="button-group">
-            <a href="mailto:moisebasilwango13@gmail.com"
-               class="button button-primary">
+            <button
+              type="button"
+              id="sendEmail"
+              class="button button-primary"
+              aria-haspopup="dialog"
+              aria-controls="emailModal"
+            >
               Send me an email
-            </a>
+            </button>
 
-            <button class="button button-secondary"
-              id="copyEmail" type="button">
+            <button
+              class="button button-secondary"
+              id="copyEmail"
+              type="button"
+            >
               Copy email
             </button>
           </div>
 
           <div class="social-links">
-            <a href="https://github.com/MoiseBasilwango"
-               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a
+              href="https://github.com/MoiseBasilwango"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
 
-            <a href="https://www.linkedin.com/in/moïse-basilwango-full-stackdev"
-               target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a
+              href="https://www.linkedin.com/in/moïse-basilwango-full-stackdev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
 
-            <a href="https://x.com/Moise_CSDev"
-               target="_blank" rel="noopener noreferrer">X ↗</a>
+            <a
+              href="https://x.com/Moise_CSDev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              X ↗
+            </a>
           </div>
         </div>
       </div>
@@ -319,16 +370,102 @@
   <!-- Footer -->
   <footer>
     <div class="container footer-content">
-      <p>© <span id="year"></span> Moïse Basilwango. All rights reserved.</p>
+      <p>
+        © <span id="year"></span> Moïse Basilwango. All rights reserved.
+      </p>
       <p>Designed with simplicity in mind.</p>
     </div>
   </footer>
 
   <!-- Back to top -->
-  <a href="#home" class="back-to-top" id="backToTop"
-     aria-label="Back to top">
+  <a
+    href="#home"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top"
+  >
     ↑
   </a>
+
+  <!-- Email Selection Modal -->
+  <div
+    class="email-modal-overlay"
+    id="emailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="emailModalTitle"
+  >
+    <div class="email-modal">
+
+      <button
+        class="modal-close"
+        id="closeEmailModal"
+        type="button"
+        aria-label="Close email options"
+      >
+        &times;
+      </button>
+
+      <div class="email-modal-icon">
+        <img
+          src="https://avatars.githubusercontent.com/u/296246434?v=4"
+          alt="Moïse Basilwango"
+        >
+      </div>
+
+      <h2 id="emailModalTitle">Let's Get in Touch</h2>
+
+      <p class="modal-description">
+        Choose how you'd like to send me an email.
+      </p>
+
+      <div class="email-options">
+
+        <button class="email-option" id="gmailOption" type="button">
+          <span class="option-icon" aria-hidden="true">
+            <i class="fab fa-google"></i>
+          </span>
+
+          <span class="option-text">
+            <strong>Gmail Web</strong>
+            <small>Compose your message using Gmail.</small>
+          </span>
+
+          <i
+            class="fas fa-arrow-up-right-from-square option-arrow"
+            aria-hidden="true"
+          ></i>
+        </button>
+
+        <button
+          class="email-option"
+          id="defaultEmailOption"
+          type="button"
+        >
+          <span class="option-icon" aria-hidden="true">
+            <i class="fas fa-desktop"></i>
+          </span>
+
+          <span class="option-text">
+            <strong>Default Email App</strong>
+            <small>Use your preferred email application.</small>
+          </span>
+
+          <i
+            class="fas fa-arrow-up-right-from-square option-arrow"
+            aria-hidden="true"
+          ></i>
+        </button>
+
+      </div>
+
+      <div class="modal-footer">
+        <span>moisebasilwango13@gmail.com</span>
+      </div>
+
+    </div>
+  </div>
+
   <script src="script/portfolio.js"></script>
 </body>
 </html>
