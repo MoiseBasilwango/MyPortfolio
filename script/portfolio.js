@@ -1,9 +1,70 @@
 // =========================================================
 // PORTFOLIO JAVASCRIPT
-// Handles email functionality and mobile navigation.
+// Handles GitHub projects, email functionality and navigation.
 // =========================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  // =======================================================
+  // GITHUB PROJECTS - AUTOMATIC REPOSITORY INFORMATION
+  // =======================================================
+
+  async function updateGitHubProjects() {
+
+    // Find all project cards connected to GitHub.
+    const projectCards = document.querySelectorAll("[data-github-repo-id]");
+
+    projectCards.forEach(async (card) => {
+
+      const repositoryId = card.dataset.githubRepoId;
+
+      const projectName = card.querySelector("[data-project-name]");
+      const projectDescription = card.querySelector("[data-project-description]");
+      const githubLink = card.querySelector("[data-github-link]");
+
+      if (!repositoryId) return;
+
+      try {
+        // Fetch repository information using its permanent ID.
+        const response = await fetch(
+          `https://api.github.com/repositories/${repositoryId}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status}`);
+        }
+
+        const repository = await response.json();
+
+        // Automatically update the project name.
+        if (projectName) {
+          projectName.textContent = repository.name;
+        }
+
+        // Automatically update the project description.
+        // Keep the existing description if GitHub has none.
+        if (projectDescription && repository.description) {
+          projectDescription.textContent = repository.description;
+        }
+
+        // Automatically update the GitHub repository link.
+        if (githubLink) {
+          githubLink.href = repository.html_url;
+        }
+
+      } catch (error) {
+        console.error(
+          `Unable to update GitHub project ${repositoryId}:`,
+          error
+        );
+      }
+    });
+  }
+
+  // Initialize automatic GitHub project updates.
+  updateGitHubProjects();
+
+
   // =======================================================
   // CONTACT SECTION - COPY EMAIL
   // =======================================================
@@ -24,12 +85,14 @@ document.addEventListener("DOMContentLoaded", () => {
           copyEmailButton.textContent = "Copy Email";
           copyEmailButton.classList.remove("copied");
         }, 2000);
+
       } catch (error) {
         console.error("Unable to copy email:", error);
         alert("Unable to copy email. Please copy it manually.");
       }
     });
   }
+
 
   // =======================================================
   // CONTACT SECTION - SEND EMAIL MODAL
@@ -110,6 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   // =======================================================
   // NAVIGATION - MOBILE MENU
   // =======================================================
@@ -119,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Open and close the mobile navigation menu.
   if (menuToggle && navLinks) {
+
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("active");
 
@@ -150,11 +215,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   // =======================================================
   // KEYBOARD ACCESSIBILITY
   // =======================================================
 
   document.addEventListener("keydown", (event) => {
+
     // Close the email modal with Escape.
     if (event.key === "Escape" && emailModal?.classList.contains("active")) {
       closeModal();
@@ -171,4 +238,5 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
 });
